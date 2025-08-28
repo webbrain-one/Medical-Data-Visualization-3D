@@ -1,6 +1,57 @@
-1. Visual Studio >= 2015
-2. CMake 
-3. VTK ( https://www.youtube.com/watch?v=IgvbhyDh8r0 )
-4. ITK ( https://www.youtube.com/watch?v=vZOMu5YSfoI )
+# Medical Data Visualization 3D - System Requirements
 
-PS. Remember to "Run as Administrator"
+## Core Dependencies
+
+### Build System
+- CMake >= 3.10
+- C++11 compatible compiler
+
+### Medical Image Processing Libraries
+- ITK (Insight Segmentation and Registration Toolkit) >= 5.0
+  - Installation guide: https://www.youtube.com/watch?v=vZOMu5YSfoI
+  - Official docs: https://itk.org/ITK/resources/software.html
+
+- VTK (Visualization Toolkit) >= 9.0  
+  - Installation guide: https://www.youtube.com/watch?v=IgvbhyDh8r0
+  - Official docs: https://vtk.org/download/
+
+### Graphics Libraries
+- OpenGL >= 3.0 (for GPU-accelerated volume rendering)
+- GPU drivers supporting OpenGL/CUDA (recommended for performance)
+
+## Platform-Specific Requirements
+
+### Windows
+- Visual Studio >= 2015 (2019 or later recommended)
+- Windows SDK
+- **Important**: Run Visual Studio as Administrator during build
+
+### Linux (Ubuntu/Debian)
+- GCC >= 7.0 or Clang >= 6.0
+- Development packages:
+  ```bash
+  sudo apt-get install build-essential cmake
+  sudo apt-get install libvtk9-dev libinsighttoolkit5-dev
+  sudo apt-get install libgl1-mesa-dev libglu1-mesa-dev
+  ```
+
+### macOS
+- Xcode Command Line Tools
+- Homebrew (recommended for dependency management)
+  ```bash
+  brew install cmake vtk itk
+  ```
+
+## Optional Dependencies
+- CUDA Toolkit (for GPU-accelerated processing)
+- Additional ITK modules for extended file format support
+
+## Hardware Requirements
+- Minimum 4GB RAM (8GB+ recommended for large medical datasets)
+- Graphics card with OpenGL 3.0+ support
+- Sufficient disk space for medical image datasets
+
+## Known Limitations
+- Current codebase includes Windows-specific dependencies (windows.h, dos.h)
+- Cross-platform compatibility may require source code modifications
+- DICOM viewing optimized for Windows environment
