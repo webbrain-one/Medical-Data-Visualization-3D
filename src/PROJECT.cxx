@@ -1,8 +1,17 @@
 #include <iostream>
-#include <string.h>
-#include <windows.h>
-#include <time.h>
-#include <dos.h>
+#include <string>
+#include <cstring>
+#include <ctime>
+#include <cstdlib>
+
+#ifdef _WIN32
+    #include <windows.h>
+    #include <dos.h>
+#elif __linux__
+    #include <unistd.h>
+#elif __APPLE__
+    #include <unistd.h>
+#endif
 
 #include "vtkVolumeRenderer.h"
 
@@ -15,48 +24,45 @@
 #include "itkWaterShedCode.h"
 
 
-string s;
+std::string s;
 
-void delay(string str)
+void delay(const std::string& str)
 {
-    for(int i = 0; i<str.size(); i++)
+    for(size_t i = 0; i < str.size(); i++)
     {
-        //long int s = 10000000;
-        //while(s!=0)
-            //s--;
-        cout<<str[i];
+        std::cout << str[i];
     }
-    cout<<endl;
+    std::cout << std::endl;
 }
 
 
 int main()
 {
-    while(1)
+    while(true)
     {
-        cout<< "\nSelect operation code:"<<endl;
-        cout<< "Code 1: Volume Rendering for Brain Data"<<endl;
-        cout<< "Code 2: Volume Rendering for CT Bone Data" <<endl;
-        cout<< "Code 3: Medical Data Watershed Segmentation" <<endl;
-        cout<< "Code 4: DICOM file Series Viewer"<<endl;
-        cout<< "Code 5: Confidence Connected Segmentation of Brain White Matter" <<endl;
-		cout << "Type E/e to Exit" << endl;
+        std::cout << "\nSelect operation code:" << std::endl;
+        std::cout << "Code 1: Volume Rendering for Brain Data" << std::endl;
+        std::cout << "Code 2: Volume Rendering for CT Bone Data" << std::endl;
+        std::cout << "Code 3: Medical Data Watershed Segmentation" << std::endl;
+        std::cout << "Code 4: DICOM file Series Viewer" << std::endl;
+        std::cout << "Code 5: Confidence Connected Segmentation of Brain White Matter" << std::endl;
+        std::cout << "Type E/e to Exit" << std::endl;
         char c;
-		cout << ">> ";
-        cin>>c;
-		if (c == 'E' || c=='e')
-			return EXIT_SUCCESS;
+        std::cout << ">> ";
+        std::cin >> c;
+        if (c == 'E' || c == 'e')
+            return EXIT_SUCCESS;
 
-        char dir[1000], type[100];
-        getchar();
+        std::string dir, type;
+        std::cin.ignore(); // Clear input buffer
         switch(c)
         {
         case '1':
             s = "Volume Rendering for Brain Data";
             delay(s);
-            printf("Enter directory/filepath file_type[ '-FILE / -DIR' ]: ");
-            cin>>dir>>type;
-            renderBrain(dir,type);
+            std::cout << "Enter directory/filepath file_type[ '-FILE / -DIR' ]: ";
+            std::cin >> dir >> type;
+            renderBrain(const_cast<char*>(dir.c_str()), const_cast<char*>(type.c_str()));
             break;
         case '2':
             s = "Volume Rendering for CT Bone Data";
@@ -66,17 +72,17 @@ int main()
         case '3':
             s = "Medical Data Watershed Segmentation";
             delay(s);
-            printf("Enter file path: ");
-            char file_name[1000];
-            cin>>file_name;
-            watershedSegmentation(file_name);
+            std::cout << "Enter file path: ";
+            std::string file_name;
+            std::cin >> file_name;
+            watershedSegmentation(const_cast<char*>(file_name.c_str()));
             break;
         case '4':
             s = "DICOM file Series Viewer";
             delay(s);
-            printf("Enter directory path: ");
-            cin>>dir;
-            showSeries(dir);
+            std::cout << "Enter directory path: ";
+            std::cin >> dir;
+            showSeries(const_cast<char*>(dir.c_str()));
             break;
         case '5':
             s = "Confidence Connected Segmentation of Brain White Matter";

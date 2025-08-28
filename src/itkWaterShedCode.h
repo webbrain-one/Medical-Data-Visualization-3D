@@ -1,8 +1,16 @@
 #include <iostream>
-#include <string.h>
-#include <windows.h>
-#include <time.h>
-#include <dos.h>
+#include <string>
+#include <cstring>
+#include <ctime>
+
+#ifdef _WIN32
+    #include <windows.h>
+    #include <dos.h>
+#elif __linux__
+    #include <unistd.h>
+#elif __APPLE__
+    #include <unistd.h>
+#endif
 
 using namespace std;
 
