@@ -1,5 +1,7 @@
 # Medical Data Visualization 3D
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A comprehensive medical imaging application for 3D visualization and analysis of medical data including DICOM, MRI, and CT scans. Built with ITK and VTK libraries for professional-grade medical image processing and rendering.
 
 ## Features
@@ -136,4 +138,4 @@ This project is part of a medical imaging research initiative. Contributions are
 
 ## License
 
-Please refer to the project's license file for usage rights and restrictions.
+This project is licensed under the [MIT License](LICENSE).
