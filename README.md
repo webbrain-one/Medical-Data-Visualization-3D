@@ -1,3 +1,5 @@
+
+
 # Medical Data Visualization 3D
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -57,7 +59,7 @@ brew install cmake vtk itk
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/ashahrior/Medical-Data-Visualization-3D.git
    cd Medical-Data-Visualization-3D
    ```
 
